@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FDAD70F22FCBCD49005D395E /* SwiftParser in Frameworks */ = {isa = PBXBuildFile; productRef = FDAD70F12FCBCD49005D395E /* SwiftParser */; };
+		FDAD70F42FCBCD49005D395E /* SwiftSyntax in Frameworks */ = {isa = PBXBuildFile; productRef = FDAD70F32FCBCD49005D395E /* SwiftSyntax */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		FDAD70C02FCBC194005D395E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,7 @@
 		FDAD70B22FCBC192005D395E /* KnowledgeGraph.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KnowledgeGraph.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FDAD70BF2FCBC194005D395E /* KnowledgeGraphTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KnowledgeGraphTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FDAD70C92FCBC194005D395E /* KnowledgeGraphUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KnowledgeGraphUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDAD70F82FCBD15B005D395E /* WeatherPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = WeatherPackage; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +58,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FDAD70F22FCBCD49005D395E /* SwiftParser in Frameworks */,
+				FDAD70F42FCBCD49005D395E /* SwiftSyntax in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,6 +83,7 @@
 		FDAD70A92FCBC192005D395E = {
 			isa = PBXGroup;
 			children = (
+				FDAD70F82FCBD15B005D395E /* WeatherPackage */,
 				FDAD70B42FCBC192005D395E /* KnowledgeGraph */,
 				FDAD70C22FCBC194005D395E /* KnowledgeGraphTests */,
 				FDAD70CC2FCBC194005D395E /* KnowledgeGraphUITests */,
@@ -112,6 +121,8 @@
 			);
 			name = KnowledgeGraph;
 			packageProductDependencies = (
+				FDAD70F12FCBCD49005D395E /* SwiftParser */,
+				FDAD70F32FCBCD49005D395E /* SwiftSyntax */,
 			);
 			productName = KnowledgeGraph;
 			productReference = FDAD70B22FCBC192005D395E /* KnowledgeGraph.app */;
@@ -195,6 +206,9 @@
 			);
 			mainGroup = FDAD70A92FCBC192005D395E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FDAD70F02FCBCD49005D395E /* XCRemoteSwiftPackageReference "swift-syntax" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FDAD70B32FCBC192005D395E /* Products */;
 			projectDirPath = "";
@@ -578,6 +592,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FDAD70F02FCBCD49005D395E /* XCRemoteSwiftPackageReference "swift-syntax" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftlang/swift-syntax.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 603.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FDAD70F12FCBCD49005D395E /* SwiftParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FDAD70F02FCBCD49005D395E /* XCRemoteSwiftPackageReference "swift-syntax" */;
+			productName = SwiftParser;
+		};
+		FDAD70F32FCBCD49005D395E /* SwiftSyntax */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FDAD70F02FCBCD49005D395E /* XCRemoteSwiftPackageReference "swift-syntax" */;
+			productName = SwiftSyntax;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FDAD70AA2FCBC192005D395E /* Project object */;
 }

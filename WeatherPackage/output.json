@@ -1,0 +1,28 @@
+[
+  {
+    "business" : "文字列をキーにAPI通信。ヒットした地名の配列を返す",
+    "domains" : [
+      "Repository"
+    ],
+    "endLine" : 51,
+    "filePath" : "Sources/WeatherPackage/Repository/WeatherRepository.swift",
+    "id" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
+    "isExported" : false,
+    "jsdocText" : "/// APIから地名を取得\n///\n/// - graph-stack: weatherrepository-feature\n/// - graph-domain: Repository\n/// - graph-business: 文字列をキーにAPI通信。ヒットした地名の配列を返す\n/// - graph-connects: WeatherViewModel.searchLocations [calls, via:query] 地名データを返却",
+    "kind" : "node",
+    "name" : "WeatherRepository.searchLocations",
+    "nodeType" : null,
+    "stack" : "weatherrepository-feature",
+    "startLine" : 33
+  },
+  {
+    "cardinality" : null,
+    "description" : "地名データを返却",
+    "edgeType" : "calls",
+    "id" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations--calls[via:query]-->WeatherViewModel.searchLocations",
+    "kind" : "edge",
+    "sourceId" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
+    "targetId" : "WeatherViewModel.searchLocations",
+    "via" : "query"
+  }
+]
