@@ -8,14 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var viewModel = WeatherViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        WeatherView()
+            .environment(viewModel)
     }
 }
 
