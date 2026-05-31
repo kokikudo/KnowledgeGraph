@@ -24,6 +24,12 @@ final class WeatherRepository: WeatherRepositoryProtocol {
         self.decoder = JSONDecoder()
     }
 
+    /// APIから地名を取得
+    ///
+    /// - graph-stack: weatherrepository-feature
+    /// - graph-domain: Repository
+    /// - graph-business: 文字列をキーにAPI通信。ヒットした地名の配列を返す
+    /// - graph-connects: WeatherViewModel.searchLocations [calls, via:query] 地名データを返却
     func searchLocations(query: String) async throws -> [Location] {
         var components = URLComponents(string: "https://geocoding-api.open-meteo.com/v1/search")!
         components.queryItems = [
