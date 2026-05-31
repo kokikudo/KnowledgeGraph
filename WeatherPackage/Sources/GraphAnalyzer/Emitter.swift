@@ -39,22 +39,14 @@ func buildGraphRecords(from exports: [ParsedExport]) -> [GraphRecord] {
     }
 }
 
-func toNDJSON(_ records: [GraphRecord]) throws -> String {
-    let encoder = JSONEncoder()
-    return try records.map { record in
-        let data = try encoder.encode(record)
-        return unescape(String(data: data, encoding: .utf8)!)
-    }.joined(separator: "\n")
+func toNDJSON(_ records: [GraphRecord]) -> String {
+    records.map(\.jsonString).joined(separator: "\n")
 }
 
-func toJSON(_ records: [GraphRecord]) throws -> String {
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    let data = try encoder.encode(records)
-    return unescape(String(data: data, encoding: .utf8)!)
-}
-
-/// NSJSONSerialization が `\/` にエスケープする `/` を元に戻す
-private func unescape(_ s: String) -> String {
-    s.replacingOccurrences(of: "\\/", with: "/")
+func toJSON(_ records: [GraphRecord]) -> String {
+    let items = records.map { record -> String in
+        let obj = record.prettyJSONString
+        return "  " + obj.replacingOccurrences(of: "\n", with: "\n  ")
+    }
+    return "[\n\(items.joined(separator: ",\n"))\n]"
 }

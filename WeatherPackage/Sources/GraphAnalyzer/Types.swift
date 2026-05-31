@@ -1,10 +1,36 @@
+import Foundation
+
+// MARK: - JSON helpers
+
+private extension String {
+    /// JSON文字列としてエスケープし、ダブルクォートで囲む
+    var jsonEncoded: String {
+        "\"" + self
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+            .replacingOccurrences(of: "\n", with: "\\n")
+            .replacingOccurrences(of: "\r", with: "\\r")
+            .replacingOccurrences(of: "\t", with: "\\t")
+        + "\""
+    }
+}
+
+private func buildJSONObject(_ fields: [(String, String)], pretty: Bool = false) -> String {
+    let sep = pretty ? ": " : ":"
+    let pairs = fields.map { "\"\($0)\"\(sep)\($1)" }
+    guard pretty else { return "{\(pairs.joined(separator: ","))}" }
+    return "{\n" + pairs.map { "  \($0)" }.joined(separator: ",\n") + "\n}"
+}
+
+// MARK: - Extractor types
+
 /// 各宣言のタグデータ
 struct ParsedGraphTags {
     var stack: String?
     var domains: [String]
     var business: String?
     var connects: [GraphConnection]
-    var nodeType: String?  // Function, Class, ApiEndpoint等
+    var nodeType: String?
 }
 
 /// 他ノードとの関係性(エッジ)
@@ -27,8 +53,10 @@ struct ParsedExport {
     let jsdocText: String?
 }
 
+// MARK: - Output record types
+
 /// NDJSON node record
-struct NodeRecord: Encodable {
+struct NodeRecord {
     let kind = "node"
     let id: String
     let name: String
@@ -42,30 +70,27 @@ struct NodeRecord: Encodable {
     let business: String?
     let jsdocText: String?
 
-    enum CodingKeys: String, CodingKey {
-        case kind, id, name, filePath, startLine, endLine, isExported
-        case nodeType, stack, domains, business, jsdocText
-    }
+    var jsonString: String { buildJSONObject(jsonFields) }
+    var prettyJSONString: String { buildJSONObject(jsonFields, pretty: true) }
 
-    func encode(to encoder: Encoder) throws {
-        var c = encoder.container(keyedBy: CodingKeys.self)
-        try c.encode(kind,       forKey: .kind)
-        try c.encode(id,         forKey: .id)
-        try c.encode(name,       forKey: .name)
-        try c.encode(filePath,   forKey: .filePath)
-        try c.encode(startLine,  forKey: .startLine)
-        try c.encode(endLine,    forKey: .endLine)
-        try c.encode(isExported, forKey: .isExported)
-        try c.encode(nodeType,   forKey: .nodeType)   // nil → null
-        try c.encode(stack,      forKey: .stack)
-        try c.encode(domains,    forKey: .domains)
-        try c.encode(business,   forKey: .business)
-        try c.encode(jsdocText,  forKey: .jsdocText)
-    }
+    private var jsonFields: [(String, String)] {[
+        ("kind",       kind.jsonEncoded),
+        ("id",         id.jsonEncoded),
+        ("name",       name.jsonEncoded),
+        ("filePath",   filePath.jsonEncoded),
+        ("startLine",  "\(startLine)"),
+        ("endLine",    "\(endLine)"),
+        ("isExported", "\(isExported)"),
+        ("nodeType",   nodeType?.jsonEncoded ?? "null"),
+        ("stack",      stack?.jsonEncoded ?? "null"),
+        ("domains",    "[\(domains.map(\.jsonEncoded).joined(separator: ","))]"),
+        ("business",   business?.jsonEncoded ?? "null"),
+        ("jsdocText",  jsdocText?.jsonEncoded ?? "null"),
+    ]}
 }
 
 /// NDJSON edge record
-struct EdgeRecord: Encodable {
+struct EdgeRecord {
     let kind = "edge"
     let id: String
     let sourceId: String
@@ -75,32 +100,37 @@ struct EdgeRecord: Encodable {
     let via: String?
     let description: String
 
-    enum CodingKeys: String, CodingKey {
-        case kind, id, sourceId, targetId, edgeType, cardinality, via, description
-    }
+    var jsonString: String { buildJSONObject(jsonFields) }
+    var prettyJSONString: String { buildJSONObject(jsonFields, pretty: true) }
 
-    func encode(to encoder: Encoder) throws {
-        var c = encoder.container(keyedBy: CodingKeys.self)
-        try c.encode(kind,        forKey: .kind)
-        try c.encode(id,          forKey: .id)
-        try c.encode(sourceId,    forKey: .sourceId)
-        try c.encode(targetId,    forKey: .targetId)
-        try c.encode(edgeType,    forKey: .edgeType)
-        try c.encode(cardinality, forKey: .cardinality)  // nil → null
-        try c.encode(via,         forKey: .via)
-        try c.encode(description, forKey: .description)
-    }
+    private var jsonFields: [(String, String)] {[
+        ("kind",        kind.jsonEncoded),
+        ("id",          id.jsonEncoded),
+        ("sourceId",    sourceId.jsonEncoded),
+        ("targetId",    targetId.jsonEncoded),
+        ("edgeType",    edgeType.jsonEncoded),
+        ("cardinality", cardinality?.jsonEncoded ?? "null"),
+        ("via",         via?.jsonEncoded ?? "null"),
+        ("description", description.jsonEncoded),
+    ]}
 }
 
 /// NDJSON 出力レコード型（node と edge を統一的に扱う）
-enum GraphRecord: Encodable {
+enum GraphRecord {
     case node(NodeRecord)
     case edge(EdgeRecord)
 
-    func encode(to encoder: Encoder) throws {
+    var jsonString: String {
         switch self {
-        case .node(let r): try r.encode(to: encoder)
-        case .edge(let r): try r.encode(to: encoder)
+        case .node(let r): return r.jsonString
+        case .edge(let r): return r.jsonString
+        }
+    }
+
+    var prettyJSONString: String {
+        switch self {
+        case .node(let r): return r.prettyJSONString
+        case .edge(let r): return r.prettyJSONString
         }
     }
 }

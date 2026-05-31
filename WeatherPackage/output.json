@@ -1,28 +1,50 @@
 [
   {
-    "business" : "文字列をキーにAPI通信。ヒットした地名の配列を返す",
-    "domains" : [
-      "Repository"
-    ],
-    "endLine" : 51,
-    "filePath" : "Sources/WeatherPackage/Repository/WeatherRepository.swift",
-    "id" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
-    "isExported" : false,
-    "jsdocText" : "/// APIから地名を取得\n///\n/// - graph-stack: weatherrepository-feature\n/// - graph-domain: Repository\n/// - graph-business: 文字列をキーにAPI通信。ヒットした地名の配列を返す\n/// - graph-connects: WeatherViewModel.searchLocations [calls, via:query] 地名データを返却",
-    "kind" : "node",
-    "name" : "WeatherRepository.searchLocations",
-    "nodeType" : null,
-    "stack" : "weatherrepository-feature",
-    "startLine" : 33
+    "kind": "node",
+    "id": "Sources/WeatherPackage/ViewModel/WeatherViewModel.swift:WeatherViewModel.searchLocations",
+    "name": "WeatherViewModel.searchLocations",
+    "filePath": "Sources/WeatherPackage/ViewModel/WeatherViewModel.swift",
+    "startLine": 36,
+    "endLine": 54,
+    "isExported": false,
+    "nodeType": null,
+    "stack": "weather-feature",
+    "domains": ["ViewModel"],
+    "business": "searchTextをクエリとしてリポジトリに検索を委譲し、結果をlocationsに格納する",
+    "jsdocText": "/// searchTextをもとに地名候補を検索し、locationsを更新する\n///\n/// - graph-stack: weather-feature\n/// - graph-domain: ViewModel\n/// - graph-business: searchTextをクエリとしてリポジトリに検索を委譲し、結果をlocationsに格納する\n/// - graph-connects: WeatherRepository.searchLocations [calls, via:query] 地名検索をリポジトリに委譲"
   },
   {
-    "cardinality" : null,
-    "description" : "地名データを返却",
-    "edgeType" : "calls",
-    "id" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations--calls[via:query]-->WeatherViewModel.searchLocations",
-    "kind" : "edge",
-    "sourceId" : "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
-    "targetId" : "WeatherViewModel.searchLocations",
-    "via" : "query"
+    "kind": "edge",
+    "id": "Sources/WeatherPackage/ViewModel/WeatherViewModel.swift:WeatherViewModel.searchLocations--calls[via:query]-->WeatherRepository.searchLocations",
+    "sourceId": "Sources/WeatherPackage/ViewModel/WeatherViewModel.swift:WeatherViewModel.searchLocations",
+    "targetId": "WeatherRepository.searchLocations",
+    "edgeType": "calls",
+    "cardinality": null,
+    "via": "query",
+    "description": "地名検索をリポジトリに委譲"
+  },
+  {
+    "kind": "node",
+    "id": "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
+    "name": "WeatherRepository.searchLocations",
+    "filePath": "Sources/WeatherPackage/Repository/WeatherRepository.swift",
+    "startLine": 33,
+    "endLine": 51,
+    "isExported": false,
+    "nodeType": null,
+    "stack": "weatherrepository-feature",
+    "domains": ["Repository"],
+    "business": "文字列をキーにAPI通信。ヒットした地名の配列を返す",
+    "jsdocText": "/// APIから地名を取得\n///\n/// - graph-stack: weatherrepository-feature\n/// - graph-domain: Repository\n/// - graph-business: 文字列をキーにAPI通信。ヒットした地名の配列を返す\n/// - graph-connects: WeatherViewModel.searchLocations [calls, via:query] 地名データを返却"
+  },
+  {
+    "kind": "edge",
+    "id": "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations--calls[via:query]-->WeatherViewModel.searchLocations",
+    "sourceId": "Sources/WeatherPackage/Repository/WeatherRepository.swift:WeatherRepository.searchLocations",
+    "targetId": "WeatherViewModel.searchLocations",
+    "edgeType": "calls",
+    "cardinality": null,
+    "via": "query",
+    "description": "地名データを返却"
   }
 ]
