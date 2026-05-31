@@ -27,6 +27,12 @@ final class WeatherViewModel {
         self.repository = repository
     }
 
+    /// searchTextをもとに地名候補を検索し、locationsを更新する
+    ///
+    /// - graph-stack: weather-feature
+    /// - graph-domain: ViewModel
+    /// - graph-business: searchTextをクエリとしてリポジトリに検索を委譲し、結果をlocationsに格納する
+    /// - graph-connects: WeatherRepository.searchLocations [calls, via:query] 地名検索をリポジトリに委譲
     func searchLocations() async {
         let query = searchText.trimmingCharacters(in: .whitespaces)
         guard !query.isEmpty else {
